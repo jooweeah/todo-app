@@ -21,6 +21,10 @@ export default function App() {
     );
   };
 
+  const deleteTask = (key) => {
+    setTasks((prev) => prev.filter((task) => task.key !== key));
+  };
+
   const addTask = () => {
     const trimmed = inputText.trim();
     if (!trimmed) return;
@@ -50,6 +54,7 @@ export default function App() {
       >
         {item.description}
       </Text>
+      <Button title="Delete" onPress={() => deleteTask(item.key)} type="outline" buttonStyle={styles.deleteButton} />
     </View>
   );
 
@@ -71,6 +76,7 @@ export default function App() {
         </View>
         <FlatList
           data={tasks}
+          extraData={tasks}
           renderItem={renderItem}
           keyExtractor={(item) => item.key}
         />
@@ -108,11 +114,18 @@ const styles = StyleSheet.create({
   taskRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingLeft: 16,
+  },
+  deleteButton: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
   checkbox: {
-    backgroundColor: 'transparent',
-    borderWidth: 0,
-    padding: 0,
+    backgroundColor: '#e8e8e8',
+    borderWidth: 1,
+    borderColor: '#aaa',
+    borderRadius: 4,
+    marginLeft: 0,
     marginRight: 0,
   },
   taskText: {
